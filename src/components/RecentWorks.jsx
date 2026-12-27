@@ -1,10 +1,104 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react';
 
-const PROJECTS = [
+import autopostImage from '../assets/autopost.webp';
+import postsImage from '../assets/autopost-posts.webp';
+import queueImage from '../assets/autopost-queue.webp';
+import notesImage from '../assets/image-to-notes.webp';
+import stellaryImage from '../assets/stellary.webp';
+import personalImage from '../assets/personal-assistant.svg';
+import supportImage from '../assets/support-assistant.svg';
+import liniyaImage from '../assets/liniya.webp';
+
+const ALL_PROJECTS = [
+  {
+    id: 'autopost',
+    category: 'ВЕБ-ПАНЕЛЬ // СОЦСЕТИ',
+    title: 'АВТОПОСТИНГ',
+    description:
+      'В одной панели можно запланировать выход Reels, YouTube Shorts и VK Клипов для нескольких аккаунтов. Достаточно выбрать профиль, загрузить видео, добавить подпись и указать время публикации.',
+    tags: ['React', 'NestJS', 'SQLite', 'Android VM'],
+    image: autopostImage,
+    screenshots: [
+      { label: 'Публикации', src: postsImage },
+      { label: 'Очередь', src: queueImage },
+    ],
+    url: 'https://github.com/pandora2092/autopost',
+    linkLabel: 'Код на GitHub',
+    year: '2026',
+    benefit:
+      'Система сама запускает виртуальные телефоны по очереди. В панели видно, какие ролики уже вышли и где произошла ошибка. Неудачную публикацию можно повторить.',
+  },
+  {
+    id: 'image-to-notes',
+    category: 'TELEGRAM-БОТ // MINI APP',
+    title: 'IMAGE TO NOTES',
+    description:
+      'Бот собирает фотографии записей и скриншоты слайдов в один конспект. ИИ выделяет главные мысли, разбивает материал на разделы и добавляет вопросы для самопроверки.',
+    tags: ['Распознавание текста', 'Редактор', 'PDF и Markdown'],
+    image: notesImage,
+    url: 'https://t.me/image_to_notes_bot',
+    linkLabel: 'Открыть бота',
+    year: '2026',
+    benefit:
+      'Прямо в Telegram можно поправить текст, выбрать оформление и увидеть, как будет выглядеть PDF. Для дальнейшей работы в текстовом редакторе конспект можно скачать в Markdown.',
+  },
+  {
+    id: 'stellary',
+    category: 'ПРОМОСАЙТ // КОСМЕТИКА',
+    title: 'STELLARY',
+    description:
+      'Интерактивная витрина блеска для губ Lip Gloss Idealist. В палитре можно сравнить 12 оттенков, посмотреть, как меняется цвет блеска, и узнать, где купить выбранный оттенок.',
+    tags: ['Палитра оттенков', 'Анимация', 'Гид по нанесению'],
+    image: stellaryImage,
+    url: 'https://stellary-smoky.vercel.app/',
+    year: '2026',
+    benefit:
+      'Сайт запоминает выбор до конца страницы. Перед покупкой можно проверить номер и название оттенка или вернуться к палитре.',
+  },
+  {
+    id: 'liniya',
+    category: 'САЙТ КЛИНИКИ // СТОМАТОЛОГИЯ',
+    title: 'ЛИНИЯ',
+    description:
+      'Демосайт московской стоматологии. Виртуальная прогулка ведёт от вывески на улице через ресепшен до кабинета. На сайте можно познакомиться с врачами, изучить цены и попробовать записаться на приём.',
+    tags: ['Виртуальный тур', 'Каталог услуг', 'Онлайн-запись'],
+    image: liniyaImage,
+    url: 'https://dentistry-kappa.vercel.app/',
+    year: '2026',
+    benefit:
+      'В карточке услуги сразу видно, как пройдёт приём, сколько времени он займёт и кто его проведёт. Отсюда же можно перейти к записи.',
+  },
+  {
+    id: 'personal-assistant',
+    category: 'TELEGRAM-БОТ // ПЛАНИРОВАНИЕ',
+    title: 'ПЕРСОНАЛЬНЫЙ АССИСТЕНТ',
+    description:
+      'ИИ-ассистент объединяет Gmail, Google Календарь и Google Задачи в одном чате. Ему можно написать или отправить голосовое сообщение, чтобы проверить непрочитанные письма, узнать расписание или добавить задачу.',
+    tags: ['n8n', 'OpenAI', 'Gmail', 'Google Calendar', 'Google Tasks'],
+    image: personalImage,
+    url: 'https://t.me/personal_manag_bot',
+    linkLabel: 'Открыть бота',
+    benefit:
+      'Ассистент помнит контекст разговора. Можно спросить, какие встречи запланированы на завтра, а затем попросить добавить ещё одну в календарь.',
+  },
+  {
+    id: 'support-assistant',
+    category: 'TELEGRAM-БОТ // ПОДДЕРЖКА',
+    title: 'SUPPORT-АССИСТЕНТ',
+    description:
+      'Бот отвечает на вопросы об услугах и тарифах агентства веб-разработки. Он принимает текстовые и голосовые сообщения, находит нужные фрагменты в документах агентства и на их основе формулирует ответ.',
+    tags: ['RAG', 'Supabase', 'Google Drive', 'OpenAI'],
+    image: supportImage,
+    url: 'https://t.me/help_agent_rag_bot',
+    linkLabel: 'Открыть бота',
+    benefit:
+      'Когда меняются тарифы, команде достаточно обновить документ на Google Диске. Система автоматически переносит изменения в базу знаний бота.',
+  },
   {
     id: 1,
+    hidden: true,
     category: 'ВЕБ-ПЛАТФОРМА // SAAS',
     title: 'VORTEX CLOUD',
     description:
@@ -17,6 +111,7 @@ const PROJECTS = [
   },
   {
     id: 2,
+    hidden: true,
     category: 'TELEGRAM MINI APP // AI-БОТ',
     title: 'PULSEBOT AI',
     description:
@@ -29,6 +124,7 @@ const PROJECTS = [
   },
   {
     id: 3,
+    hidden: true,
     category: 'МОБИЛЬНОЕ ПРИЛОЖЕНИЕ // FINTECH',
     title: 'MONOLITH PAY',
     description:
@@ -41,6 +137,7 @@ const PROJECTS = [
   },
   {
     id: 4,
+    hidden: true,
     category: 'КОРПОРАТИВНЫЙ САЙТ // E-COMMERCE',
     title: 'APEX ARCHITECTURE',
     description:
@@ -53,6 +150,61 @@ const PROJECTS = [
   },
 ];
 
+const PROJECTS = ALL_PROJECTS.filter((project) => !project.hidden);
+
+function ProjectPreview({ project }) {
+  const [selected, setSelected] = useState(0);
+  const screenshot = project.screenshots?.[selected];
+
+  if (!screenshot) {
+    return <img src={project.image} alt={project.title} className="aspect-[9/5] w-full object-cover" />;
+  }
+
+  return (
+    <div className="bg-espresso">
+      <div className="flex flex-wrap gap-2 pl-4 pr-16 py-5">
+        {project.screenshots.map(({ label }, index) => (
+          <button
+            key={label}
+            type="button"
+            aria-pressed={selected === index}
+            onClick={() => setSelected(index)}
+            className="rounded-full px-3 py-2 text-xs font-semibold bg-surface text-sand aria-pressed:bg-peach aria-pressed:text-espresso"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <a
+        href={screenshot.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block relative"
+        aria-label={`Открыть скриншот «${screenshot.label}» в полном размере`}
+      >
+        <img src={screenshot.src} alt={screenshot.label} className="w-full aspect-[1.85] object-contain" />
+        <ArrowUpRight className="absolute right-4 bottom-4 w-8 h-8 p-1.5 rounded-full bg-surface text-peach" />
+      </a>
+    </div>
+  );
+}
+
+function ProjectLink({ project }) {
+  if (!project.url) return null;
+
+  return (
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="inline-flex items-center gap-2 py-3 text-sm sm:text-base font-semibold text-peach hover:text-cream transition-colors"
+    >
+      {project.linkLabel ?? 'На сайт'}
+      <ArrowUpRight className="w-4 h-4" />
+    </a>
+  );
+}
+
 export default function RecentWorks() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [modalProject, setModalProject] = useState(null);
@@ -60,13 +212,25 @@ export default function RecentWorks() {
 
   const activeProject = PROJECTS[activeIdx];
 
-  const handleCardClick = (index) => {
-    const diff = (index - activeIdx + PROJECTS.length) % PROJECTS.length;
-    if (diff === 0) {
-      setActiveIdx((prev) => (prev + 1) % PROJECTS.length);
-    } else {
-      setActiveIdx(index);
-    }
+  const touchStart = useRef(null);
+
+  const moveProject = (step) => {
+    setActiveIdx((current) => (current + step + PROJECTS.length) % PROJECTS.length);
+  };
+
+  const handleTouchEnd = (event) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - start.clientX;
+    const dy = touch.clientY - start.clientY;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+
+    // Suppress the tap that some browsers dispatch after a swipe.
+    if (event.cancelable) event.preventDefault();
+    moveProject(dx < 0 ? 1 : -1);
   };
 
   return (
@@ -106,8 +270,13 @@ export default function RecentWorks() {
           {/* Left Side (7 Cols): 3D Stacked Card Interactive Deck */}
           <div className="lg:col-span-7 flex flex-col">
             <div
-              className="relative w-full h-[340px] sm:h-[450px] md:h-[480px]"
-              style={{ perspective: '1200px' }}
+              className="relative w-full aspect-[9/5] mb-[125px]"
+              style={{ perspective: '1200px', touchAction: 'pan-y pinch-zoom' }}
+              onTouchStart={({ touches }) => {
+                touchStart.current = touches.length === 1 ? touches[0] : null;
+              }}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={() => { touchStart.current = null; }}
             >
               {PROJECTS.map((project, index) => {
                 const diff =
@@ -115,14 +284,16 @@ export default function RecentWorks() {
                 const isFront = diff === 0;
 
                 return (
-                  <motion.div
+                  <motion.button
+                    type="button"
+                    aria-label={isFront ? `${project.title}. Перейти к следующей работе` : `Показать проект ${project.title}`}
                     key={project.id}
-                    onClick={() => handleCardClick(index)}
+                    onClick={() => isFront ? moveProject(1) : setActiveIdx(index)}
                     initial={false}
                     animate={{
-                      y: diff * 35,
-                      scale: 1 - diff * 0.05,
-                      rotateX: diff * 2,
+                      y: (diff * 105) / (PROJECTS.length - 1),
+                      scale: 1 - diff * 0.03,
+                      rotateX: diff,
                       opacity: Math.max(0.35, 1 - diff * 0.2),
                     }}
                     transition={{
@@ -133,7 +304,7 @@ export default function RecentWorks() {
                       zIndex: PROJECTS.length - diff,
                       transformOrigin: 'top center',
                     }}
-                    className={`absolute inset-x-0 top-0 h-[calc(100%-105px)] rounded-3xl overflow-hidden border border-white/10 bg-surface shadow-[0_25px_60px] shadow-espresso/60 cursor-pointer select-none group ${
+                    className={`absolute inset-x-0 top-0 h-[calc(100%+48px)] rounded-3xl overflow-hidden border border-white/10 bg-surface shadow-[0_25px_60px] shadow-espresso/60 cursor-pointer select-none group ${
                       isFront
                         ? 'ring-1 ring-peach/25'
                         : 'hover:border-white/25'
@@ -142,34 +313,38 @@ export default function RecentWorks() {
                     <img
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="absolute inset-x-0 top-0 w-full h-[calc(100%-48px)] object-cover"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-cocoa/90 via-cocoa/20 to-transparent" />
-
-                    {/* Subtle Card Badge */}
-                    <div className="absolute top-5 left-5 right-5 flex items-center justify-between">
-                      <span className="px-3 py-1 rounded-full bg-cocoa/75 backdrop-blur-md border border-white/10 text-[11px] font-semibold uppercase tracking-widest text-sand">
-                        0{index + 1} / 0{PROJECTS.length}
-                      </span>
-                      {isFront && (
-                        <span className="px-3 py-1 rounded-full bg-espresso/80 backdrop-blur-md border border-peach/30 text-[11px] font-semibold uppercase tracking-widest text-peach">
-                          Нажми для смены
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="absolute bottom-5 left-6 right-6 flex items-end justify-between">
-                      <span className="font-display font-bold text-xl sm:text-2xl tracking-tighter text-cream">
-                        {project.title}
-                      </span>
-                      <span className="text-xs uppercase tracking-widest text-muted">
-                        {project.year}
-                      </span>
-                    </div>
-                  </motion.div>
+                  </motion.button>
                 );
               })}
+              <div className="absolute top-full inset-x-0 z-10 h-12 flex items-center justify-between gap-1 px-2 sm:px-4">
+                <button
+                  type="button"
+                  aria-label="Предыдущий проект"
+                  onClick={() => moveProject(-1)}
+                  className="grid place-items-center shrink-0 size-11 rounded-full text-peach hover:bg-white/10 active:bg-white/15 transition-colors"
+                >
+                  <ArrowLeft className="size-5" />
+                </button>
+                <span aria-live="polite" aria-atomic="true" className="flex items-center min-w-0 gap-2 sm:gap-4">
+                  <span className="shrink-0 text-[11px] sm:text-xs font-semibold tracking-wider text-peach">
+                    0{activeIdx + 1} / 0{PROJECTS.length}
+                  </span>
+                  <span className="font-display font-bold text-xs sm:text-base text-center leading-tight tracking-tight text-cream">
+                    {activeProject.title}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  aria-label="Следующий проект"
+                  onClick={() => moveProject(1)}
+                  className="grid place-items-center shrink-0 size-11 rounded-full text-peach hover:bg-white/10 active:bg-white/15 transition-colors"
+                >
+                  <ArrowRight className="size-5" />
+                </button>
+              </div>
             </div>
 
             {/* Navigation Dot Indicator */}
@@ -208,7 +383,7 @@ export default function RecentWorks() {
                   {activeProject.category}
                 </span>
 
-                <h3 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl tracking-tighter leading-[0.95] text-cream mb-6">
+                <h3 className="font-display font-bold text-[clamp(1.6rem,8vw,3rem)] lg:text-[clamp(2rem,3.55vw,3rem)] tracking-tighter leading-none text-cream mb-6">
                   {activeProject.title}
                 </h3>
 
@@ -229,16 +404,19 @@ export default function RecentWorks() {
                 </div>
 
                 {/* Explore Project Button */}
-                <motion.button
-                  type="button"
-                  onClick={() => setModalProject(activeProject)}
-                  whileHover={{ scale: 1.04 }}
-                  whileTap={{ scale: 0.96 }}
-                  className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-peach to-coral text-espresso font-semibold text-sm sm:text-base shadow-[0_8px_24px] shadow-peach/20"
-                >
-                  <span>Открыть кейс</span>
-                  <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </motion.button>
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                  <motion.button
+                    type="button"
+                    onClick={() => setModalProject(activeProject)}
+                    whileHover={{ scale: 1.04 }}
+                    whileTap={{ scale: 0.96 }}
+                    className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-gradient-to-r from-peach to-coral text-espresso font-semibold text-sm sm:text-base shadow-[0_8px_24px] shadow-peach/20"
+                  >
+                    <span>Открыть кейс</span>
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </motion.button>
+                  <ProjectLink project={activeProject} />
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -261,7 +439,7 @@ export default function RecentWorks() {
               exit={{ opacity: 0, scale: 0.94, y: 20 }}
               transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-2xl w-full rounded-3xl bg-surface border border-white/10 overflow-hidden shadow-2xl"
+              className="relative max-w-2xl w-full max-h-[90dvh] rounded-3xl bg-surface border border-white/10 project-scroll shadow-2xl"
             >
               <button
                 type="button"
@@ -272,19 +450,13 @@ export default function RecentWorks() {
                 <X className="w-5 h-5" />
               </button>
 
-              <div className="h-64 sm:h-72 w-full overflow-hidden">
-                <img
-                  src={modalProject.image}
-                  alt={modalProject.title}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <ProjectPreview project={modalProject} />
 
               <div className="p-6 sm:p-8">
                 <span className="text-xs font-semibold uppercase tracking-widest text-peach">
-                  {modalProject.category} · {modalProject.year}
+                  {modalProject.category}{modalProject.year && ` · ${modalProject.year}`}
                 </span>
-                <h4 className="font-display font-bold text-3xl tracking-tighter text-cream mt-2 mb-4">
+                <h4 className="font-display font-bold text-[clamp(1.25rem,6.3vw,1.875rem)] leading-tight tracking-tighter text-cream mt-2 mb-4">
                   {modalProject.title}
                 </h4>
                 <p className="text-muted leading-relaxed mb-6">
@@ -292,13 +464,13 @@ export default function RecentWorks() {
                 </p>
                 <div className="p-4 rounded-2xl bg-cocoa border border-white/10 mb-6">
                   <span className="block text-xs uppercase tracking-widest text-muted mb-1">
-                    Ключевой результат
+                    {modalProject.benefit ? 'Преимущество' : 'Ключевой результат'}
                   </span>
                   <span className="text-sm font-semibold text-peach">
-                    {modalProject.metrics}
+                    {modalProject.benefit ?? modalProject.metrics}
                   </span>
                 </div>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2 items-center">
                   {modalProject.tags.map((tag) => (
                     <span
                       key={tag}
@@ -307,6 +479,7 @@ export default function RecentWorks() {
                       {tag}
                     </span>
                   ))}
+                  <ProjectLink project={modalProject} />
                 </div>
               </div>
             </motion.div>
@@ -329,12 +502,12 @@ export default function RecentWorks() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-w-4xl w-full max-h-[85vh] overflow-y-auto rounded-3xl bg-surface border border-white/10 p-6 sm:p-10 shadow-2xl"
+              className="relative max-w-4xl w-full max-h-[85vh] project-scroll rounded-3xl bg-surface border border-white/10 p-6 sm:p-10 shadow-2xl"
             >
               <div className="flex items-center justify-between mb-8">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-widest text-peach">
-                    Архив 2025 — 2026
+                    Архив {Array.from(new Set(PROJECTS.map((project) => project.year).filter(Boolean))).sort().join(' — ')}
                   </span>
                   <h4 className="font-display font-bold text-3xl tracking-tighter text-cream mt-1">
                     ВСЕ ПРОЕКТЫ
@@ -361,7 +534,7 @@ export default function RecentWorks() {
                     }}
                     className="group text-left rounded-2xl bg-cocoa border border-white/10 hover:border-peach/60 overflow-hidden transition-all duration-300"
                   >
-                    <div className="h-44 w-full overflow-hidden">
+                    <div className="aspect-[9/5] w-full overflow-hidden">
                       <img
                         src={project.image}
                         alt={project.title}

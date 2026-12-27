@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 600" font-family="Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".6">
+      <stop stop-color="#102f35"/><stop offset="1" stop-color="#14675f"/>
+    </linearGradient>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="230%">
+      <feDropShadow dx="3" dy="20" stdDeviation="20" flood-color="#061e23" flood-opacity=".4"/>
+    </filter>
+  </defs>
+  <rect width="1080" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="#a9ffe7" stroke-opacity=".25" stroke-width="2">
+    <circle cx="850" cy="298" r="290"/><circle cx="850" cy="298" r="344"/>
+  </g>
+  <g fill="#aff7db">
+    <text x="60" y="115" font-size="21" font-weight="bold" letter-spacing="3">TELEGRAM-БОТ</text>
+    <text x="56" y="280" font-size="73" font-weight="bold" letter-spacing="-4" fill="#f3fff9">Ответы из</text>
+    <text x="56" y="361" font-size="73" font-weight="bold" letter-spacing="-4" fill="#f3fff9">базы знаний</text>
+    <text x="60" y="501" font-size="28">@help_agent_rag_bot</text>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="630" y="114" width="270" height="355" rx="32" fill="#7ad2b9" transform="rotate(-13 765 291)"/>
+    <g transform="translate(682 80) rotate(8 140 178)">
+      <rect width="280" height="356" rx="32" fill="#f0fff9"/>
+      <path d="M46 63H146" stroke="#184c4c" stroke-width="19" stroke-linecap="round"/>
+      <path d="M46 115H232M46 156H184M46 197H225M46 238H148" stroke="#98cbbd" stroke-width="14" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(570 342) rotate(-6 115 77)" filter="url(#shadow)">
+    <path d="M42 0H188Q230 0 230 42V103Q230 145 188 145H92L38 181V145Q0 143 0 103V42Q0 0 42 0Z" fill="#b3fa9a"/>
+    <g fill="#13463f"><circle cx="62" cy="72" r="13"/><circle cx="115" cy="72" r="13"/><circle cx="168" cy="72" r="13"/></g>
+  </g>
+  <g filter="url(#shadow)" stroke="#123b3d">
+    <path d="M934 410L998 486" stroke-width="41" stroke-linecap="round"/>
+    <circle cx="887" cy="348" r="88" fill="#a5ffe9" fill-opacity=".72" stroke-width="24"/>
+    <path d="M842 343Q847 312 876 305" stroke="white" fill="none" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

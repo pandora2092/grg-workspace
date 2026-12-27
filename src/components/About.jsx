@@ -30,23 +30,20 @@ export default function About() {
             Обо мне
           </span>
 
-          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tighter leading-[0.95] text-cream mb-8">
-            КОД, КОТОРЫЙ РАБОТАЕТ НА БИЗНЕС
+          <h2 className="font-display font-bold text-3xl sm:text-4xl md:text-5xl lg:text-6xl uppercase tracking-tighter leading-none text-cream mb-6">
+            Анастасия Щербакова
             <span className="text-peach">.</span>
           </h2>
 
           <div className="space-y-6 font-sans text-muted text-base sm:text-lg leading-relaxed mb-12">
-            <p>
-              Специализируюсь на полном цикле разработки: от высококонверсионных
-              сайтов и сложных SaaS-платформ до мобильных приложений,
-              Telegram Mini Apps и ботов для автоматизации продаж, платежей и
-              поддержки.
+            <p className="text-cream">
+              <strong className="whitespace-nowrap text-peach">7 лет</strong> занимаюсь веб-разработкой
+              и <strong className="whitespace-nowrap text-peach">2 года</strong> работаю с ИИ-агентами.
             </p>
             <p>
-              Объединяю отказоустойчивый бэкенд, отзывчивый фронтенд и
-              интеграции с платёжными шлюзами, CRM и AI-моделями — чтобы продукт
-              запускался быстро, выдерживал нагрузки и приносил измеримый
-              результат.
+              Создаю сайты, SaaS-платформы, мобильные приложения и Telegram Mini Apps.
+              Разрабатываю ботов для продаж и поддержки, подключаю CRM и платёжные
+              системы.
             </p>
           </div>
 
