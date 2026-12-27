@@ -13,38 +13,6 @@ import liniyaImage from '../assets/liniya.webp';
 
 const ALL_PROJECTS = [
   {
-    id: 'autopost',
-    category: 'ВЕБ-ПАНЕЛЬ // СОЦСЕТИ',
-    title: 'АВТОПОСТИНГ',
-    description:
-      'В одной панели можно запланировать выход Reels, YouTube Shorts и VK Клипов для нескольких аккаунтов. Достаточно выбрать профиль, загрузить видео, добавить подпись и указать время публикации.',
-    tags: ['React', 'NestJS', 'SQLite', 'Android VM'],
-    image: autopostImage,
-    screenshots: [
-      { label: 'Публикации', src: postsImage },
-      { label: 'Очередь', src: queueImage },
-    ],
-    url: 'https://github.com/pandora2092/autopost',
-    linkLabel: 'Код на GitHub',
-    year: '2026',
-    benefit:
-      'Система сама запускает виртуальные телефоны по очереди. В панели видно, какие ролики уже вышли и где произошла ошибка. Неудачную публикацию можно повторить.',
-  },
-  {
-    id: 'image-to-notes',
-    category: 'TELEGRAM-БОТ // MINI APP',
-    title: 'IMAGE TO NOTES',
-    description:
-      'Бот собирает фотографии записей и скриншоты слайдов в один конспект. ИИ выделяет главные мысли, разбивает материал на разделы и добавляет вопросы для самопроверки.',
-    tags: ['Распознавание текста', 'Редактор', 'PDF и Markdown'],
-    image: notesImage,
-    url: 'https://t.me/image_to_notes_bot',
-    linkLabel: 'Открыть бота',
-    year: '2026',
-    benefit:
-      'Прямо в Telegram можно поправить текст, выбрать оформление и увидеть, как будет выглядеть PDF. Для дальнейшей работы в текстовом редакторе конспект можно скачать в Markdown.',
-  },
-  {
     id: 'stellary',
     category: 'ПРОМОСАЙТ // КОСМЕТИКА',
     title: 'STELLARY',
@@ -69,6 +37,38 @@ const ALL_PROJECTS = [
     year: '2026',
     benefit:
       'В карточке услуги сразу видно, как пройдёт приём, сколько времени он займёт и кто его проведёт. Отсюда же можно перейти к записи.',
+  },
+  {
+    id: 'image-to-notes',
+    category: 'TELEGRAM-БОТ // MINI APP',
+    title: 'IMAGE TO NOTES',
+    description:
+      'Бот собирает фотографии записей и скриншоты слайдов в один конспект. ИИ выделяет главные мысли, разбивает материал на разделы и добавляет вопросы для самопроверки.',
+    tags: ['Распознавание текста', 'Редактор', 'PDF и Markdown'],
+    image: notesImage,
+    url: 'https://t.me/image_to_notes_bot',
+    linkLabel: 'Открыть бота',
+    year: '2026',
+    benefit:
+      'Прямо в Telegram можно поправить текст, выбрать оформление и увидеть, как будет выглядеть PDF. Для дальнейшей работы в текстовом редакторе конспект можно скачать в Markdown.',
+  },
+  {
+    id: 'autopost',
+    category: 'ВЕБ-ПАНЕЛЬ // СОЦСЕТИ',
+    title: 'АВТОПОСТИНГ',
+    description:
+      'В одной панели можно запланировать выход Reels, YouTube Shorts и VK Клипов для нескольких аккаунтов. Достаточно выбрать профиль, загрузить видео, добавить подпись и указать время публикации.',
+    tags: ['React', 'NestJS', 'SQLite', 'Android VM'],
+    image: autopostImage,
+    screenshots: [
+      { label: 'Публикации', src: postsImage },
+      { label: 'Очередь', src: queueImage },
+    ],
+    url: 'https://github.com/pandora2092/autopost',
+    linkLabel: 'Код на GitHub',
+    year: '2026',
+    benefit:
+      'Система сама запускает виртуальные телефоны по очереди. В панели видно, какие ролики уже вышли и где произошла ошибка. Неудачную публикацию можно повторить.',
   },
   {
     id: 'personal-assistant',
