@@ -1,0 +1,66 @@
+name: Deploy portfolio
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: portfolio-production
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build
+      - name: Publish static files to site-build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s dist/index.html
+          test -d dist/assets
+          sed -i "/<head>/a\    <meta name=\"build\" content=\"$GITHUB_SHA\">" dist/index.html
+          cd dist
+          git init -q -b site-build
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          gh auth setup-git
+          refs=$(git ls-remote origin refs/heads/main refs/heads/site-build)
+          if ! grep -q "^$GITHUB_SHA[[:space:]]refs/heads/main$" <<< "$refs"; then
+            echo "Superseded by another push" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if grep -q 'refs/heads/site-build$' <<< "$refs"; then
+            git fetch --depth=1 origin refs/heads/site-build
+            git reset --soft FETCH_HEAD
+          fi
+          git add -f -- index.html assets
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Build $GITHUB_SHA"
+          git push origin HEAD:refs/heads/site-build
+          echo "published=yes" >> "$GITHUB_OUTPUT"
+        id: build
+      - name: Verify the live release over HTTPS
+        if: steps.build.outputs.published == 'yes'
+        run: |
+          for attempt in {1..24}; do
+            if curl -fsS --max-time 8 "https://grg-workspace.ru/?build=$GITHUB_SHA" | cmp -s - dist/index.html; then
+              echo "Published $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::Release not live. Check journalctl -u grg-deploy on the VPS."
+          exit 1

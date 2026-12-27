@@ -1,0 +1,10 @@
+[Unit]
+Description=Check for a new grg-workspace release each minute
+
+[Timer]
+OnBootSec=30s
+OnUnitInactiveSec=60s
+AccuracySec=3s
+
+[Install]
+WantedBy=timers.target

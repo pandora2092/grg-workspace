@@ -1,0 +1,60 @@
+#!/bin/bash
+set -euo pipefail
+umask 022
+repo=https://github.com/pandora2092/grg-workspace.git
+site=/opt/grg-workspace/dist
+state=/var/lib/grg-deploy
+origin=https://grg-workspace.ru
+
+cd "$state"
+exec 9>deploy.lock
+flock -n 9 || exit 0
+refs=$(git ls-remote "$repo" refs/heads/main refs/heads/site-build)
+build=$(awk '$2 == "refs/heads/site-build" {print $1}' <<< "$refs")
+main=$(awk '$2 == "refs/heads/main" {print $1}' <<< "$refs")
+[[ $build =~ ^[0-9a-f]{40}$ && $main =~ ^[0-9a-f]{40}$ ]] || exit 0
+[[ $build != "$(cat deployed 2>/dev/null || true)" ]] || exit 0
+[[ $build != "$(cat rejected 2>/dev/null || true)" ]] || exit 0
+
+stage=$(mktemp -d "$state/stage.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+git clone -q --depth=1 --single-branch --branch site-build "$repo" "$stage"
+[[ $(git -C "$stage" rev-parse HEAD) == "$build" ]] || exit 0
+# Serve only the static build for the current main commit. Never run repository code.
+cd "$stage"
+[[ -f index.html && ! -L index.html && -d assets && ! -L assets ]]
+[[ $(git log -1 --format=%s) == "Build $main" ]] || exit 0
+grep -Fq "<meta name=\"build\" content=\"$main\">" index.html
+grep -q 'src="/assets/.*\.js"' index.html
+grep -q 'href="/assets/.*\.css"' index.html
+[[ -z $(find assets -mindepth 1 ! -type f -print -quit) ]]
+for file in assets/*; do
+  [[ $file =~ ^assets/[a-zA-Z0-9_][a-zA-Z0-9._-]*$ && -s $file ]]
+  if [[ -e "$site/$file" ]]; then
+    cmp "$file" "$site/$file"
+  else
+    install -m 644 "$file" "$site/$file"
+  fi
+done
+
+# Keep the old HTML and its versioned assets available for immediate rollback.
+cp "$site/index.html" "$state/previous.html"
+publish() {
+  install -m 644 "$1" "$site/.index-next"
+  mv -fT "$site/.index-next" "$site/index.html"
+}
+verify() {
+  curl -fsS --max-time 10 --retry 2 "$origin/$1" | cmp -s - "$2"
+}
+for file in assets/*; do
+  verify "$file" "$file"
+done
+publish index.html
+if ! verify "?build=$main" index.html; then
+  publish "$state/previous.html"
+  echo "$build" > "$state/rejected"
+  echo "HTTPS check failed, restored previous release" >&2
+  exit 1
+fi
+echo "$build" > "$state/deployed"
+echo "Published $main"

@@ -1,0 +1,24 @@
+[Unit]
+Description=Publish the latest successful grg-workspace build
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=grg-deploy
+Group=grg-deploy
+StateDirectory=grg-deploy
+StateDirectoryMode=0700
+ExecStart=/usr/local/libexec/grg-deploy
+TimeoutStartSec=180
+Environment=GIT_TERMINAL_PROMPT=0
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/grg-workspace/dist
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictSUIDSGID=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
